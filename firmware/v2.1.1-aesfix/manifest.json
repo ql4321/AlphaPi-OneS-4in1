@@ -1,0 +1,130 @@
+{
+  "variant": "v2.1.1-aesfix full package",
+  "target": "esp32s2",
+  "flash_size_bytes": 8388608,
+  "flash_mode": "dio",
+  "flash_freq": "80m",
+  "full_image": "AlphaPi-OneS-v2.1.1-aesfix-Full-8MB.bin",
+  "full_flash_offset": "0x0",
+  "app_image": "AlphaPi-OneS-v2.1.1-aesfix.bin",
+  "app_source": "C://Users//osks//Downloads//ones-v2.1.1-release//alpha-build//build//xiaozhi.bin",
+  "app_marker": "v2.1.1",
+  "app_marker_verified": true,
+  "assets_source": "C:\\Users\\56786\\WorkBuddy\\2026-11-15-09-33-36\\output\\ones-v2.1.0\\AlphaPi-OneS-4in1-firmware-v2.1.0.zip",
+  "segments": [
+    {
+      "offset": "0x1000",
+      "file": "bootloader.bin"
+    },
+    {
+      "offset": "0x8000",
+      "file": "partition-table.bin"
+    },
+    {
+      "offset": "0xd000",
+      "file": "ota_data_initial.bin"
+    },
+    {
+      "offset": "0x20000",
+      "file": "AlphaPi-OneS-v2.1.1-aesfix.bin"
+    },
+    {
+      "offset": "0x500000",
+      "file": "assets.bin"
+    }
+  ],
+  "firmware_files": [
+    {
+      "file": "bootloader.bin",
+      "size_bytes": 24096,
+      "md5": "760d65facec685876f397990d1529e62",
+      "sha256": "3d07b1549dea92eb2967f73228ae2d78b9bd3cc84aae3651152fc4d8188bf9c6"
+    },
+    {
+      "file": "partition-table.bin",
+      "size_bytes": 3072,
+      "md5": "6010f63a2f1b62a0a7229304d80cd03c",
+      "sha256": "47f81770b856139f309a187aff2607eeb2123a79d2f1d6e88b6bd4ad0119775c"
+    },
+    {
+      "file": "ota_data_initial.bin",
+      "size_bytes": 8192,
+      "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    {
+      "file": "AlphaPi-OneS-v2.1.1-aesfix.bin",
+      "size_bytes": 2868288,
+      "md5": "4b1db346d2278793067525746b86e110",
+      "sha256": "ec68c967580225cf815a130bd29786483a69f909836068410b63b966d007ecb5"
+    },
+    {
+      "file": "assets.bin",
+      "size_bytes": 1901605,
+      "md5": "2a944aea9985a12d806479e94b094622",
+      "sha256": "873d3c4be64a98c26f7d436663367784d05355759745817c02ab73bbe5aebbb4"
+    },
+    {
+      "file": "AlphaPi-OneS-v2.1.1-aesfix-Full-8MB.bin",
+      "size_bytes": 8388608,
+      "md5": "82add71f4ef71c21809deb2ca609c30f",
+      "sha256": "391f8e0077456ebbd1dfc31a618a41beb705e7739bce9c59f9da8cd3cfe42890"
+    }
+  ],
+  "partitions": [
+    {
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 16384,
+      "label": "nvs"
+    },
+    {
+      "type": 1,
+      "subtype": 0,
+      "offset": 53248,
+      "size": 8192,
+      "label": "otadata"
+    },
+    {
+      "type": 1,
+      "subtype": 1,
+      "offset": 61440,
+      "size": 4096,
+      "label": "phy_init"
+    },
+    {
+      "type": 0,
+      "subtype": 16,
+      "offset": 131072,
+      "size": 5111808,
+      "label": "ota_0"
+    },
+    {
+      "type": 1,
+      "subtype": 130,
+      "offset": 5242880,
+      "size": 2097152,
+      "label": "assets"
+    },
+    {
+      "type": 1,
+      "subtype": 130,
+      "offset": 7340032,
+      "size": 1048576,
+      "label": "storage"
+    }
+  ],
+  "device_flashed_by_packaging": false,
+  "hardware_validation": "R6 base accepted by user; final UI-clean image rebuilt and checked offline, not reflashed",
+  "all_gaps_ff": true,
+  "base_bootloader_partition_otadata_match": true,
+  "changes": [
+    "v2.1.1 基础上关闭 ESP32-S2 硬件 AES/DMA，改用软件 AES，绕开 IDF esp_aes_wait_dma_done 无超时等待导致的整机饿死。",
+    "开启 TWDT panic，超时 20 秒；未来若再发生调度饿死会重启而不是永久卡死。",
+    "源码配置修复：ones.defaults 与 sdkconfig（CONFIG_MBEDTLS_HARDWARE_AES=n、CONFIG_ESP_TASK_WDT_PANIC=y、CONFIG_ESP_TASK_WDT_TIMEOUT_S=20）。"
+  ],
+  "limitations": "仅修改 sdkconfig 配置并用 ESP-IDF 6.0.2 重新编译 app；未改动 bootloader、分区表、assets 与 NVS 布局。发布包未重新做长期实机验证。",
+  "recommended_upgrade_mode": "app",
+  "fix_tag": "v2.1.1-aesfix"
+}

@@ -7,6 +7,16 @@ v40~v52 的内部迭代未公开，已补发其中两个节点：1.2.1 对应 v5
 
 ---
 
+## v2.1.1-aesfix · 对话卡死修复（2026-12-12）
+
+- 基于 v2.1.1 源码，仅调整 ESP32-S2 的 mbedTLS/TWDT 配置后重新编译 app；固件内部 build 标识仍为 `v2.1.1`，本 Tag 用于区分修复版。
+- 关闭硬件 AES/DMA（`CONFIG_MBEDTLS_HARDWARE_AES=n`）：音频 UDP 包改用软件 AES-CTR 解密，绕开 IDF `esp_aes_wait_dma_done()` 无超时忙等长期持有 crypto 锁，导致单核上音频/LVGL/HTTP/IDLE 任务全部饿死的整机卡死。
+- 开启 TWDT panic 并将超时设为 20 秒（`CONFIG_ESP_TASK_WDT_PANIC=y`、`CONFIG_ESP_TASK_WDT_TIMEOUT_S=20`）：以后若再出现类似饿死会自动重启，而不是永久冻结。硬件 GCM 依赖硬件 AES，随之关闭。
+- 源码改动仅涉及 `ones.defaults` 与 `sdkconfig`；bootloader、分区表、assets 与 NVS 布局均未变。兼容布局升级推荐只刷 app `0x20000`；full `0x0` 会清配置。
+- app 2,868,288 B，MD5 `4b1db346d2278793067525746b86e110`，SHA256 `ec68c967580225cf815a130bd29786483a69f909836068410b63b966d007ecb5`；8MiB full MD5 `82add71f4ef71c21809deb2ca609c30f`，SHA256 `391f8e0077456ebbd1dfc31a618a41beb705e7739bce9c59f9da8cd3cfe42890`。
+- 已在本机设备刷入修复版 app，确认正常开机显示桌面；上游作者在该配置下连续对话约 8 分钟、多次插拔 USB 无卡死。本版未做更长期实机稳定性验证。
+- 固件、整片镜像、校验清单与对应源码见 [v2.1.1-aesfix](https://github.com/ql4321/AlphaPi-OneS-4in1/releases/tag/v2.1.1-aesfix) 及 `firmware/v2.1.1-aesfix/`。
+
 ## v2.1.1 · 多网络记忆与语音/收音机交接完善（2026-11-23）
 
 - 记忆最近成功连接的最多 8 组 Wi-Fi，兼容旧单组配置；网页可选择已保存网络免输密码。取得 IP 并核对实际 SSID 后才保存，不自动择网。
