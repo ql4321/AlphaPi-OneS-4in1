@@ -15,7 +15,7 @@ v40~v52 的内部迭代未公开，已补发其中两个节点：1.2.1 对应 v5
 - 源码改动仅涉及 `ones.defaults` 与 `sdkconfig`；bootloader、分区表、assets 与 NVS 布局均未变。兼容布局升级推荐只刷 app `0x20000`；full `0x0` 会清配置。
 - app 2,868,288 B，MD5 `4b1db346d2278793067525746b86e110`，SHA256 `ec68c967580225cf815a130bd29786483a69f909836068410b63b966d007ecb5`；8MiB full MD5 `82add71f4ef71c21809deb2ca609c30f`，SHA256 `391f8e0077456ebbd1dfc31a618a41beb705e7739bce9c59f9da8cd3cfe42890`。
 - 已在本机设备刷入修复版 app，确认正常开机显示桌面；上游作者在该配置下连续对话约 8 分钟、多次插拔 USB 无卡死。本版未做更长期实机稳定性验证。
-- 固件、整片镜像、校验清单与对应源码见 [v2.1.1-aesfix](https://github.com/ql4321/AlphaPi-OneS-4in1/releases/tag/v2.1.1-aesfix) 及 `firmware/v2.1.1-aesfix/`。
+- 固件、整片镜像、校验清单与对应源码见 [v2.1.1-aesfix](https://github.com/ql4321/AlphaPi-OneS-4in1/releases/tag/v2.1.1-aesfix) 及 `firmware/v2.1.1-aesfix/`；另提供 `AlphaPi-OneS-v2.1.1-aesfix-Complete-Flash-Package.zip` 完整刷机包（6,839,507 B，SHA256 `6c4c254fe22f3bab0a095d7c283c7d329b5e0693d094014aa387e3f315b5c055`），解压即可使用。
 
 ## v2.1.1 · 多网络记忆与语音/收音机交接完善（2026-11-23）
 

@@ -2,7 +2,7 @@
 
 **最新版本 v2.1.1-aesfix**（2026-12-12）· 适用于 **AlphaPi One S**（ESP32-S2R2）
 
-在 v2.1.1 基础上修复小智对话时整机卡死：关闭 ESP32-S2 硬件 AES/DMA，改用软件 AES，绕开 IDF `esp_aes_wait_dma_done()` 无超时等待长期持有 crypto 锁导致的任务饿死；同时开启 TWDT panic（20 秒）兜底自动重启。固件内部 build 标识仍为 `v2.1.1`，本 Tag 用于区分修复版。固件、完整镜像与源码见 [v2.1.1-aesfix 发布页](https://github.com/ql4321/AlphaPi-OneS-4in1/releases/tag/v2.1.1-aesfix) 或本仓库 `firmware/v2.1.1-aesfix/`。兼容布局升级推荐仅把 app 写到 `0x20000`，保留配置。
+在 v2.1.1 基础上修复小智对话时整机卡死：关闭 ESP32-S2 硬件 AES/DMA，改用软件 AES，绕开 IDF `esp_aes_wait_dma_done()` 无超时等待长期持有 crypto 锁导致的任务饿死；同时开启 TWDT panic（20 秒）兜底自动重启。固件内部 build 标识仍为 `v2.1.1`，本 Tag 用于区分修复版。完整刷机包（推荐）、固件、完整镜像与源码见 [v2.1.1-aesfix 发布页](https://github.com/ql4321/AlphaPi-OneS-4in1/releases/tag/v2.1.1-aesfix) 或本仓库 `firmware/v2.1.1-aesfix/`。兼容布局升级推荐仅把 app 写到 `0x20000`，保留配置。
 
 上一版 **v2.1.1**（2026-11-23）保留全桌面语音唤醒「你好小智」，新增**最近成功连接的 8 组 Wi-Fi 记忆与免输密码切回**，完善收音机退出资源回收、恢复来源页面及语音会话清理。固件见 [v2.1.1 发布页](https://github.com/mastomato/AlphaPi-OneS-4in1/releases/tag/v2.1.1)。
 
@@ -281,7 +281,7 @@
 
 ## 刷机
 
-最新版请从 [v2.1.1-aesfix 发布页](https://github.com/ql4321/AlphaPi-OneS-4in1/releases/tag/v2.1.1-aesfix) 下载（或直接取本仓库 `firmware/v2.1.1-aesfix/`），刷机脚本用法与下方 v2.1.1 说明相同，文件名换成 `AlphaPi-OneS-v2.1.1-aesfix.bin` / `AlphaPi-OneS-v2.1.1-aesfix-Full-8MB.bin`。旧版请从 [v2.1.1 发布页](https://github.com/mastomato/AlphaPi-OneS-4in1/releases/tag/v2.1.1) 下载 `AlphaPi-OneS-v2.1.1-Complete-Flash-Package.zip`。需要数据 USB 线、Python 3.10+ 和 esptool 5.x。旧版固件与网页刷机工具仍在各历史 Release / `firmware/` 目录。
+最新版请从 [v2.1.1-aesfix 发布页](https://github.com/ql4321/AlphaPi-OneS-4in1/releases/tag/v2.1.1-aesfix) 下载 `AlphaPi-OneS-v2.1.1-aesfix-Complete-Flash-Package.zip`（推荐，解压即用），或直接取本仓库 `firmware/v2.1.1-aesfix/`。刷机脚本用法与下方 v2.1.1 说明相同，文件名换成 `AlphaPi-OneS-v2.1.1-aesfix.bin` / `AlphaPi-OneS-v2.1.1-aesfix-Full-8MB.bin`。旧版请从 [v2.1.1 发布页](https://github.com/mastomato/AlphaPi-OneS-4in1/releases/tag/v2.1.1) 下载 `AlphaPi-OneS-v2.1.1-Complete-Flash-Package.zip`。需要数据 USB 线、Python 3.10+ 和 esptool 5.x。旧版固件与网页刷机工具仍在各历史 Release / `firmware/` 目录。
 
 ```bash
 python -m pip install "esptool>=5,<6"
@@ -685,6 +685,7 @@ AlphaPi-OneS-4in1/
 │   ├── screen-metro.png       # 节拍器子视图
 │   └── screen-stopwatch.png   # 秒表子视图
 ├── firmware/v2.1.1-aesfix/                 # 对话卡死修复版（最新）
+│   ├── AlphaPi-OneS-v2.1.1-aesfix-Complete-Flash-Package.zip # 完整刷机包（推荐）
 │   ├── AlphaPi-OneS-v2.1.1-aesfix.bin      # app 固件（写 0x20000，保留配置）
 │   ├── AlphaPi-OneS-v2.1.1-aesfix-Full-8MB.bin # 完整固件（写 0x0，清配置）
 │   ├── manifest.json / sha256sums.txt      # 校验与分区布局

@@ -2,6 +2,15 @@
 
 AlphaPi One S 4合1 固件的卡死修复版，基于上游 v2.1.1 源码，仅改动 ESP32-S2 的 mbedTLS/TWDT 配置后重新编译 app。固件内部 build 标识仍为 `v2.1.1`，本 Tag 用于区分修复版。
 
+## 完整刷机包（推荐）
+
+下载 [AlphaPi-OneS-v2.1.1-aesfix-Complete-Flash-Package.zip](https://github.com/ql4321/AlphaPi-OneS-4in1/releases/download/v2.1.1-aesfix/AlphaPi-OneS-v2.1.1-aesfix-Complete-Flash-Package.zip)，解压后进入 `ones-v2.1.1-aesfix-release/` 目录，即可看到全部固件和刷机工具。
+
+- 大小：6,839,507 字节
+- MD5：`cbde7ceadb8acdefd4b080fb1aefff84`
+- SHA256：`6c4c254fe22f3bab0a095d7c283c7d329b5e0693d094014aa387e3f315b5c055`
+- 校验：`python flash_cli.py --check-only`
+
 ## 修复的问题
 
 与小智语音对话时整机随机卡死（屏幕停住、声音停止、HTTP `/status` 无响应，不会自动恢复），插拔 USB 也容易触发。上游 issue #3 定位为：UDP 音频包使用 AES-CTR 解密时走 ESP32-S2 硬件 AES + crypto DMA，DMA 偶发不产生 inlink EOF；IDF 的 `esp_aes_wait_dma_done()` 是 `while(1)` 忙等且无超时，长期持有 AES/SHA 共用的 crypto 锁，单核上其他低优先级任务（音频、LVGL、HTTP、IDLE）全部被饿死。
